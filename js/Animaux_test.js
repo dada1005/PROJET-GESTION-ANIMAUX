@@ -11,7 +11,6 @@ try{
     
     let animal1 = new Animaux("minou","chat", false);
     animal1.affiche();
-    
 } catch(err){
     console.error(err.message);
 }
