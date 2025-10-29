@@ -9,8 +9,8 @@ poupy.affiche();
 
 try{
     
-    let animal1 = new Animaux("minou","chat", false);
-    animal1.affiche();
+    let minou = new Animaux("minou","chat", false);
+    minou.affiche();
     
 } catch(err){
     console.error(err.message);
