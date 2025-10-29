@@ -15,6 +15,26 @@ let divListe = document.getElementById("idListe");
 btnCré.addEventListener("click", recupChamp);
 btnSup.addEventListener("click", supListe);
 
+
+//Ajouter les animaux sauvegarder
+ divListe.innerHTML = " ";
+ let liste = localStorage.getItem("listeAnimaux");
+
+ if (liste){
+    let tAnimaux = liste.split(" ; ");
+    for(let animalString of tAnimaux){
+        // console.log(aniaml)
+        let animalJSON = JSON.parse(animalString);
+        console.log(animalJSON);
+
+        let animal = new Animaux(animalJSON.nom, animalJSON.race, animalJSON.vol);
+
+        divListe.innerHTML += animal.toString() + "\n<br>\n";
+
+    }
+ }
+
+
 //recupChamp()
 function recupChamp(event) {
     let nom = inputNom.value;
@@ -28,16 +48,26 @@ function recupChamp(event) {
 
         //ajout de l'animal créer dans la liste 
         divListe.innerHTML += animal.toString() + "\n<br>\n";
+        
+        //Sauvegarder les animaux dans un localStorage
+        let olAnimal = '{"nom":"' + nom + '","race":"'+ race +'", "vol":' + vol +'}'
+        console.log(olAnimal);
+        let listeAnimaux = localStorage.getItem("listeAnimaux");
+        if (listeAnimaux) 
+            listeAnimaux += " ; " + olAnimal;   
+        else 
+            listeAnimaux = olAnimal;
+        localStorage.setItem("listeAnimaux", listeAnimaux);
 
 
     } catch(err) {
         divErr.innerHTML = err.message;
-
     }
 
 }
 // supListe()
 function supListe() {
     divListe.innerHTML = " ";
+    localStorage.removeItem("listeAnimaux");
 }
 
