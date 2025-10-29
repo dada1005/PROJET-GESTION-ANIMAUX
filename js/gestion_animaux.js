@@ -19,19 +19,19 @@ btnSup.addEventListener("click", supListe);
 //Ajouter les animaux à sauvegarder
  divListe.innerHTML = " ";
  let liste = localStorage.getItem("listeAnimaux");
+//divListe.innerHTML = liste;
+  if (liste){
+     let tAnimaux = liste.split(" ; ");
+     for(let animalString of tAnimaux){
+//         // console.log(animal)
+//         let animalJSON = JSON.parse(animalString);
+//         console.log(animalJSON);
 
- if (liste){
-    let tAnimaux = liste.split(" ; ");
-    for(let animalString of tAnimaux){
-        // console.log(animal)
-        let animalJSON = JSON.parse(animalString);
-        console.log(animalJSON);
-
-        let animal = new Animaux(animalJSON.nom, animalJSON.race, animalJSON.vol);
-
-        divListe.innerHTML += animal.toString() + "\n<br>\n";
-    }
- }
+//         let animal = new Animaux(animalJSON.nom, animalJSON.race, animalJSON.vol);
+//         divListe.innerHTML += animal.toString() + "\n<br>\n";
+        divListe.innerHTML += animalString + "<br>";
+     }
+  }
 
 //recupChamp()
 function recupChamp(event) {
@@ -48,11 +48,10 @@ function recupChamp(event) {
         divListe.innerHTML += animal.toString() + "\n<br>\n";
         
         //Sauvegarder les caractéristiques de chaque animal dans un localStorage
-        let carAnimaux = '{"nom":"' +nom +'"," race":"'+race+'"," vol":"'+vol+'}';
+        let carAnimaux = '{"nom":"' +nom +'","race":"'+race+'","vol":'+vol+'}';
         console.log(carAnimaux);
 
         let listeAnimaux = localStorage.getItem("listeAnimaux");
-
         if (listeAnimaux) 
             listeAnimaux += " ; " +carAnimaux; 
         else
