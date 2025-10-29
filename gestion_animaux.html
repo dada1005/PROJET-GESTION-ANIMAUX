@@ -8,23 +8,24 @@
 <body>
     <div>
         <label for="nom">Nom</label>
-        <input type="text" id="nom" placeholder="saisir un nom">
+        <input type="text" id="idNom" placeholder="saisir un nom">
         <br>
         <br>
         <label for="race">Race</label>
-        <input type="text" id="race" placeholder="saisir une race">
+        <input type="text" id="idRace" placeholder="saisir une race">
         <br>
         <br>
         <label for="vol">Vol</label>
-        <label for="oui">oui</label checked>
-        <input type="radio" id="oui">
-        <label for="non">Non</label checked>
-        <input type="radio">
+        <input type="checkbox" id="idVol">
         <br>
         <br>
         <button id="Créer" type="submit">Créer</button>
+        <button id="supprimer" type="reset">Supprimer</button>
     </div>
-
+    <div id="idErr"></div>
+    <div id="idListe">
+        <h1>liste des animaux</h1>
+    </div>
 
     <script type="module" src="js/Animaux_test.js"></script>
     <script type="module" src="js/gestion_animaux.js"></script>
