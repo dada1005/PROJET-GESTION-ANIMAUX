@@ -4,7 +4,7 @@ import { Animaux } from "./Animaux.js";
 // SCENARIO NOMINAL
 let jack = new Animaux("jack", "perroquet", true);
 jack.affiche();
-let poupy = new Animaux("poupu", "chien", false);
+let poupy = new Animaux("poupy", "chien", false);
 poupy.affiche();
 
 try{
