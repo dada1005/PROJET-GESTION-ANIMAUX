@@ -41,11 +41,11 @@ export class Animaux {
      }
 
      affiche(){
-        console.log("le nom  de l'animal est : " + this.#nom + " sa race: il est " + this.#race + " et il(elle) "+ (this.#vol? "vole" : "ne vole pas"));
+        console.log(this.#nom + " est un " + this.#race + " et il(elle) "+ (this.#vol? "vole" : "ne vole pas"));
      }
      
      toString() {
-         return "le nom  de l'animal est : " + this.#nom + " sa race: il est " + this.#race + " et il(elle) "+ (this.#vol? "vole" : "ne vole pas");
+         return  this.#nom + " est un " + this.#race + " et il(elle) "+ (this.#vol? "vole" : "ne vole pas");
      }
 }
 
