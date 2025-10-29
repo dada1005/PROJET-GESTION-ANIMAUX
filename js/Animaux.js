@@ -44,5 +44,8 @@ export class Animaux {
         console.log("le nom  de l'animal est : " + this.#nom + " sa race est " + this.#race + " et il(elle) "+ (this.#vol? "vole" : "ne vole pas"));
      }
      
+     toString() {
+         return "le nom  de l'animal est : " + this.#nom + " sa race est " + this.#race + " et il(elle) "+ (this.#vol? "vole" : "ne vole pas");
+     }
 }
 
